@@ -1,0 +1,14 @@
+# The second endpoint's model has no context: the first error the source reports (see state-file-broken.json).
+version: 1
+endpoints:
+  - id: anthropic
+    label: Anthropic API
+    protocol: anthropic-messages
+    models:
+      - { id: opus-5-5, model: claude-opus-5-5, label: Claude Opus 5.5 · xhigh, reasoningEffort: xhigh }
+  - id: lab-server
+    label: Lab server
+    protocol: openai-completions
+    baseURL: http://127.0.0.1:9000/v1
+    models:
+      - { id: lab-coder, model: coder-v2, label: Lab Coder }

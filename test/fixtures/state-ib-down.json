@@ -1,0 +1,70 @@
+{
+  "managed": true,
+  "legacy": false,
+  "pair": {
+    "orchestrator": "role:planner",
+    "implementer": "role:coder"
+  },
+  "defaults": {
+    "orchestrator": "role:planner",
+    "implementer": "role:coder"
+  },
+  "revision": 3,
+  "busy": false,
+  "sources": [
+    {
+      "id": "ib",
+      "status": "down",
+      "message": "Inference Brain antwortet nicht."
+    },
+    {
+      "id": "cloud",
+      "status": "ok"
+    }
+  ],
+  "groups": [
+    {
+      "id": "ib-roles",
+      "source": "ib",
+      "tier": "candidates",
+      "entries": []
+    },
+    {
+      "id": "endpoints",
+      "source": "cloud",
+      "tier": "candidates",
+      "entries": [
+        {
+          "id": "cloud:opus-5-5",
+          "kind": "endpoint",
+          "label": "Claude Opus 5.5 · xhigh",
+          "context": 1000000,
+          "vision": true,
+          "engine": "api",
+          "slots": [
+            "orchestrator"
+          ],
+          "selectable": true
+        },
+        {
+          "id": "cloud:sonnet-5-5",
+          "kind": "endpoint",
+          "label": "Claude Sonnet 5.5 · xhigh",
+          "context": 1000000,
+          "vision": true,
+          "engine": "api",
+          "slots": [
+            "orchestrator"
+          ],
+          "selectable": true
+        }
+      ]
+    },
+    {
+      "id": "ib-models",
+      "source": "ib",
+      "tier": "all",
+      "entries": []
+    }
+  ]
+}

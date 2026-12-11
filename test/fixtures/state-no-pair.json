@@ -1,0 +1,154 @@
+{
+  "managed": false,
+  "legacy": true,
+  "pair": null,
+  "defaults": null,
+  "revision": 0,
+  "busy": false,
+  "sources": [
+    {
+      "id": "ib",
+      "status": "ok",
+      "note": "Kein Modell geladen"
+    },
+    {
+      "id": "cloud",
+      "status": "ok"
+    }
+  ],
+  "groups": [
+    {
+      "id": "ib-roles",
+      "source": "ib",
+      "tier": "candidates",
+      "entries": [
+        {
+          "id": "role:orchestrator",
+          "kind": "role",
+          "label": "orchestrator",
+          "targetKey": "qwen3.8-flash-next-swift-1.5-strata-iq3-s-yarn-1m",
+          "targetLabel": "HB · Swift 1.5 IQ3_S Strata · YaRN 1M",
+          "slots": [
+            "orchestrator",
+            "implementer"
+          ],
+          "selectable": true,
+          "context": 1048576,
+          "vision": true,
+          "speedTps": 206,
+          "engine": "strata"
+        },
+        {
+          "id": "role:implementer",
+          "kind": "role",
+          "label": "implementer",
+          "targetKey": "qwen3.8-27b-ninfer-awq-gptq-dflash2-262k-nvfp4kv",
+          "targetLabel": "HB · Qwen 27B AWQ+GPTQ · 262K · NVFP4 KV · Vision",
+          "slots": [
+            "orchestrator",
+            "implementer"
+          ],
+          "selectable": true,
+          "context": 262144,
+          "vision": true,
+          "speedTps": 193,
+          "engine": "ninfer"
+        }
+      ]
+    },
+    {
+      "id": "endpoints",
+      "source": "cloud",
+      "tier": "candidates",
+      "entries": [
+        {
+          "id": "cloud:opus-5-5",
+          "kind": "endpoint",
+          "label": "Claude Opus 5.5 · xhigh",
+          "context": 1000000,
+          "vision": true,
+          "engine": "api",
+          "slots": [
+            "orchestrator"
+          ],
+          "selectable": true
+        },
+        {
+          "id": "cloud:sonnet-5-5",
+          "kind": "endpoint",
+          "label": "Claude Sonnet 5.5 · xhigh",
+          "context": 1000000,
+          "vision": true,
+          "engine": "api",
+          "slots": [
+            "orchestrator"
+          ],
+          "selectable": true
+        }
+      ]
+    },
+    {
+      "id": "ib-models",
+      "source": "ib",
+      "tier": "all",
+      "entries": [
+        {
+          "id": "qwen3.8-flash-next-swift-1.5-strata-iq3-s-yarn-1m",
+          "kind": "model",
+          "label": "HB · Swift 1.5 IQ3_S Strata · YaRN 1M",
+          "context": 1048576,
+          "vision": true,
+          "speedTps": 206,
+          "engine": "strata",
+          "slots": [
+            "orchestrator",
+            "implementer"
+          ],
+          "selectable": true
+        },
+        {
+          "id": "qwen3.8-27b-ninfer-awq-gptq-dflash2-262k-nvfp4kv",
+          "kind": "model",
+          "label": "HB · Qwen 27B AWQ+GPTQ · 262K · NVFP4 KV · Vision",
+          "context": 262144,
+          "vision": true,
+          "speedTps": 193,
+          "engine": "ninfer",
+          "slots": [
+            "orchestrator",
+            "implementer"
+          ],
+          "selectable": true
+        },
+        {
+          "id": "qwen3.8-flash-next-swift-1.5-strata-iq3-s-262k",
+          "kind": "model",
+          "label": "HB · Swift 1.5 IQ3_S Strata · 262K · Vision",
+          "context": 262144,
+          "vision": true,
+          "speedTps": 206,
+          "engine": "strata",
+          "slots": [
+            "orchestrator",
+            "implementer"
+          ],
+          "selectable": true
+        },
+        {
+          "id": "glm-5.3-flash-polystrata-iq2-s-128k",
+          "kind": "model",
+          "label": "HB · GLM-5.3 Flash PolyStrata · 128K",
+          "context": 131072,
+          "vision": false,
+          "speedTier": "mittel",
+          "engine": "polystrata",
+          "slots": [
+            "orchestrator",
+            "implementer"
+          ],
+          "selectable": true
+        }
+      ]
+    }
+  ]
+}

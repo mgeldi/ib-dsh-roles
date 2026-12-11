@@ -1,0 +1,69 @@
+{
+  "state": "running",
+  "model": "alpha-strata-iq3-s-262k",
+  "preset": null,
+  "port": 18081,
+  "backend_port": null,
+  "hibernation": {
+    "policy": {
+      "enabled": true,
+      "idle_minutes": 10,
+      "max_contexts": 4,
+      "max_cache_bytes": 34359738368,
+      "unsupported_backend": "unload"
+    },
+    "state": "loaded",
+    "remembered_model": null,
+    "public_port": null,
+    "restore_mode": "none",
+    "queued_requests": 0,
+    "running_requests": 0,
+    "admitted_requests": 0,
+    "idle_ms": 1000,
+    "cache_usage": {
+      "contexts": 0,
+      "bytes": 0,
+      "error": null,
+      "enforcement": "enforced"
+    },
+    "blocked_reason": null
+  },
+  "backend": null,
+  "pid": 4242,
+  "pid_start_time": 1,
+  "process_generation": 1,
+  "approval": {
+    "state": "disabled",
+    "model": null,
+    "port": null,
+    "backend": null,
+    "pid": null,
+    "startup": null
+  },
+  "fallback_model": null,
+  "recovery": null,
+  "lease": {
+    "holders": [],
+    "resume": null
+  },
+  "last_event": null,
+  "log_dir": null,
+  "last_crash_log_dir": null,
+  "startup": {
+    "state": "ready",
+    "elapsed_ms": 1000,
+    "main_loop_ms": 500,
+    "slots_idle_ms": 900,
+    "ready_ms": 1200,
+    "last_marker": null,
+    "last_error": null,
+    "deadline_exceeded": false,
+    "prompt_cache": null
+  },
+  "request_telemetry": null,
+  "transition": {
+    "state": "idle",
+    "phase": "idle"
+  },
+  "degraded": null
+}

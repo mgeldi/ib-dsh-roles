@@ -1,0 +1,67 @@
+{
+  "state": "stopped",
+  "model": null,
+  "preset": null,
+  "port": null,
+  "backend_port": null,
+  "hibernation": {
+    "policy": {
+      "enabled": true,
+      "idle_minutes": 10,
+      "max_contexts": 4,
+      "max_cache_bytes": 34359738368,
+      "unsupported_backend": "unload"
+    },
+    "state": "leased",
+    "remembered_model": "alpha-strata-iq3-s-262k",
+    "public_port": null,
+    "restore_mode": "none",
+    "queued_requests": 0,
+    "running_requests": 0,
+    "admitted_requests": 0,
+    "idle_ms": 1000,
+    "cache_usage": {
+      "contexts": 0,
+      "bytes": 0,
+      "error": null,
+      "enforcement": "enforced"
+    },
+    "blocked_reason": null
+  },
+  "backend": null,
+  "pid": null,
+  "pid_start_time": null,
+  "process_generation": null,
+  "approval": {
+    "state": "disabled",
+    "model": null,
+    "port": null,
+    "backend": null,
+    "pid": null,
+    "startup": null
+  },
+  "fallback_model": null,
+  "recovery": null,
+  "lease": {
+    "holders": [
+      {
+        "id": "l1",
+        "holder": "render",
+        "pid": 0,
+        "reason": null,
+        "since_ms": 0
+      }
+    ],
+    "resume": null
+  },
+  "last_event": null,
+  "log_dir": null,
+  "last_crash_log_dir": null,
+  "startup": null,
+  "request_telemetry": null,
+  "transition": {
+    "state": "idle",
+    "phase": "idle"
+  },
+  "degraded": null
+}

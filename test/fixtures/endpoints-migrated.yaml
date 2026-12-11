@@ -1,0 +1,16 @@
+# What the installer writes from the two cloudOrchestrators rows of the old plugin settings.
+version: 1
+endpoints:
+  - id: anthropic
+    label: Anthropic API
+    protocol: anthropic-messages
+    apiKeyRef: ANTHROPIC_API_KEY
+    models:
+      - id: opus-5-5
+        model: claude-opus-5-5
+        label: Claude Opus 5.5 · API · xhigh
+        reasoningEffort: xhigh
+      - id: sonnet-5-5
+        model: claude-sonnet-5-5
+        label: Claude Sonnet 5.5 · API · xhigh
+        reasoningEffort: xhigh

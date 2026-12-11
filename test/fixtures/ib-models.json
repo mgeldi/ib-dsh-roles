@@ -1,0 +1,658 @@
+{
+  "default_model": "alpha-strata-iq3-s-262k",
+  "history_persistence": true,
+  "models": [
+    {
+      "key": "alpha-strata-iq3-s-262k",
+      "display_name": "Alpha Strata IQ3_S 262K",
+      "file": "fixture/alpha-strata-iq3-s-262k.bin",
+      "model_ref": null,
+      "alias": "",
+      "purpose": "fixture",
+      "context": 262144,
+      "parallel_slots": 1,
+      "slot_context": 262144,
+      "effective_slots": 1,
+      "slot_policy": "shared_pool",
+      "quant": "Q4",
+      "kv": "f16",
+      "backend": "Fixture backend",
+      "backend_kind": "strata",
+      "engine_family": "strata",
+      "backend_runtime": "fixture",
+      "backend_program": "/opt/fixture/bin/serve",
+      "prompt_cache_enabled": false,
+      "hint": "Private note of the fixture catalog.",
+      "traits": [
+        "long-context"
+      ],
+      "capabilities": [
+        "coding",
+        "reasoning",
+        "vision"
+      ],
+      "vision": true,
+      "routing_status": "tested",
+      "preferred_roles": [],
+      "task_horizons": [
+        "medium"
+      ],
+      "architecture": "dense",
+      "active_parameters_b": 27,
+      "speed_tier": "very-fast",
+      "availability": "available",
+      "available": true,
+      "artifact_available": true,
+      "backend_executable": true,
+      "local_path": "/srv/fixture-models/alpha-strata-iq3-s-262k.bin",
+      "artifact_bytes": 1000000000,
+      "offloads_weights": false,
+      "vram_estimate_mib": 20000,
+      "fit": {
+        "verdict": "gpu",
+        "split": {
+          "weights_gpu_mib": 18000,
+          "weights_ram_mib": 0,
+          "kv_mib": 1000,
+          "projector_mib": 0
+        }
+      },
+      "runtime_mode_profile": null,
+      "performance_history": {
+        "model": "fixture",
+        "status": "measured",
+        "profile": {
+          "id": "fixture-profile",
+          "label": "fixture",
+          "source": "configured-default"
+        },
+        "history": {
+          "prompt_tps": 4000.5,
+          "decode_tps": 206.4,
+          "prompt_tokens": 9000000,
+          "decode_tokens": 3000000,
+          "prompt_seconds": 2250,
+          "decode_seconds": 14534.883720930233,
+          "sessions": 12,
+          "last_used_ms": 1790000000000,
+          "electricity": {
+            "gpu": {
+              "energy_j": 1000000.5,
+              "output_tokens": 900000,
+              "requests": 700,
+              "approximate_requests": 0
+            },
+            "reported_output_tokens": 900000,
+            "observed_requests": 700
+          }
+        },
+        "peak_vram_mib": 20480,
+        "other_profiles": 0,
+        "error": null
+      }
+    },
+    {
+      "key": "beta-ninfer-awq-128k",
+      "display_name": "Beta NInfer AWQ 128K",
+      "file": "fixture/beta-ninfer-awq-128k.bin",
+      "model_ref": null,
+      "alias": "",
+      "purpose": "fixture",
+      "context": 131072,
+      "parallel_slots": 1,
+      "slot_context": 131072,
+      "effective_slots": 1,
+      "slot_policy": "shared_pool",
+      "quant": "Q4",
+      "kv": "f16",
+      "backend": "Fixture backend",
+      "backend_kind": "ninfer",
+      "engine_family": "ninfer",
+      "backend_runtime": "fixture",
+      "backend_program": "/opt/fixture/bin/serve",
+      "prompt_cache_enabled": false,
+      "hint": "Private note of the fixture catalog.",
+      "traits": [
+        "long-context"
+      ],
+      "capabilities": [
+        "coding",
+        "vision"
+      ],
+      "vision": true,
+      "routing_status": "tested",
+      "preferred_roles": [],
+      "task_horizons": [
+        "medium"
+      ],
+      "architecture": "dense",
+      "active_parameters_b": 27,
+      "speed_tier": "very-fast",
+      "availability": "available",
+      "available": true,
+      "artifact_available": true,
+      "backend_executable": true,
+      "local_path": "/srv/fixture-models/beta-ninfer-awq-128k.bin",
+      "artifact_bytes": 1000000000,
+      "offloads_weights": false,
+      "vram_estimate_mib": 20000,
+      "fit": {
+        "verdict": "gpu",
+        "split": {
+          "weights_gpu_mib": 18000,
+          "weights_ram_mib": 0,
+          "kv_mib": 1000,
+          "projector_mib": 0
+        }
+      },
+      "runtime_mode_profile": null,
+      "performance_history": {
+        "model": "fixture",
+        "status": "measured",
+        "profile": {
+          "id": "fixture-profile",
+          "label": "fixture",
+          "source": "configured-default"
+        },
+        "history": {
+          "prompt_tps": 4000.5,
+          "decode_tps": 193.06248554410692,
+          "prompt_tokens": 9000000,
+          "decode_tokens": 5255151,
+          "prompt_seconds": 2250,
+          "decode_seconds": 27219.94894652598,
+          "sessions": 12,
+          "last_used_ms": 1790000000000,
+          "electricity": {
+            "gpu": {
+              "energy_j": 1000000.5,
+              "output_tokens": 900000,
+              "requests": 700,
+              "approximate_requests": 0
+            },
+            "reported_output_tokens": 900000,
+            "observed_requests": 700
+          }
+        },
+        "peak_vram_mib": 20480,
+        "other_profiles": 0,
+        "error": null
+      }
+    },
+    {
+      "key": "gamma-llamacpp-32k",
+      "display_name": "Gamma llama.cpp 32K",
+      "file": "fixture/gamma-llamacpp-32k.bin",
+      "model_ref": null,
+      "alias": "",
+      "purpose": "fixture",
+      "context": 131072,
+      "parallel_slots": 4,
+      "slot_context": 32768,
+      "effective_slots": 4,
+      "slot_policy": "split_evenly",
+      "quant": "Q4",
+      "kv": "f16",
+      "backend": "Fixture backend",
+      "backend_kind": "llama-cpp",
+      "engine_family": "llama-cpp",
+      "backend_runtime": "fixture",
+      "backend_program": "/opt/fixture/bin/serve",
+      "prompt_cache_enabled": false,
+      "hint": "Private note of the fixture catalog.",
+      "traits": [
+        "long-context"
+      ],
+      "capabilities": [
+        "coding",
+        "vision"
+      ],
+      "vision": false,
+      "routing_status": "tested",
+      "preferred_roles": [],
+      "task_horizons": [
+        "medium"
+      ],
+      "architecture": "dense",
+      "active_parameters_b": 27,
+      "speed_tier": "unknown",
+      "availability": "available",
+      "available": true,
+      "artifact_available": true,
+      "backend_executable": true,
+      "local_path": "/srv/fixture-models/gamma-llamacpp-32k.bin",
+      "artifact_bytes": 1000000000,
+      "offloads_weights": false,
+      "vram_estimate_mib": 20000,
+      "fit": {
+        "verdict": "gpu",
+        "split": {
+          "weights_gpu_mib": 18000,
+          "weights_ram_mib": 0,
+          "kv_mib": 1000,
+          "projector_mib": 0
+        }
+      },
+      "runtime_mode_profile": null,
+      "performance_history": {
+        "model": "fixture",
+        "status": "measured",
+        "profile": {
+          "id": "fixture-profile",
+          "label": "fixture",
+          "source": "configured-default"
+        },
+        "history": {
+          "prompt_tps": 4000.5,
+          "decode_tps": 41,
+          "prompt_tokens": 9000000,
+          "decode_tokens": 1999,
+          "prompt_seconds": 2250,
+          "decode_seconds": 48.75609756097561,
+          "sessions": 12,
+          "last_used_ms": 1790000000000,
+          "electricity": {
+            "gpu": {
+              "energy_j": 1000000.5,
+              "output_tokens": 900000,
+              "requests": 700,
+              "approximate_requests": 0
+            },
+            "reported_output_tokens": 900000,
+            "observed_requests": 700
+          }
+        },
+        "peak_vram_mib": 20480,
+        "other_profiles": 0,
+        "error": null
+      }
+    },
+    {
+      "key": "delta-vllm-65k",
+      "display_name": "Delta vLLM 65K",
+      "file": "fixture/delta-vllm-65k.bin",
+      "model_ref": null,
+      "alias": "",
+      "purpose": "fixture",
+      "context": 65536,
+      "parallel_slots": null,
+      "slot_context": null,
+      "effective_slots": null,
+      "slot_policy": null,
+      "quant": "Q4",
+      "kv": "f16",
+      "backend": "Fixture backend",
+      "backend_kind": "vllm",
+      "engine_family": "vllm",
+      "backend_runtime": "fixture",
+      "backend_program": "/opt/fixture/bin/serve",
+      "prompt_cache_enabled": false,
+      "hint": "Private note of the fixture catalog.",
+      "traits": [
+        "long-context"
+      ],
+      "capabilities": [
+        "coding",
+        "vision"
+      ],
+      "vision": null,
+      "routing_status": "tested",
+      "preferred_roles": [],
+      "task_horizons": [
+        "medium"
+      ],
+      "architecture": "dense",
+      "active_parameters_b": 27,
+      "speed_tier": "fast",
+      "availability": "available",
+      "available": true,
+      "artifact_available": true,
+      "backend_executable": true,
+      "local_path": "/srv/fixture-models/delta-vllm-65k.bin",
+      "artifact_bytes": 1000000000,
+      "offloads_weights": false,
+      "vram_estimate_mib": 20000,
+      "fit": {
+        "verdict": "gpu",
+        "split": {
+          "weights_gpu_mib": 18000,
+          "weights_ram_mib": 0,
+          "kv_mib": 1000,
+          "projector_mib": 0
+        }
+      },
+      "runtime_mode_profile": null,
+      "performance_history": {
+        "model": "fixture",
+        "status": "measured",
+        "profile": {
+          "id": "fixture-profile",
+          "label": "fixture",
+          "source": "configured-default"
+        },
+        "history": {
+          "prompt_tps": 4000.5,
+          "decode_tps": 88,
+          "prompt_tokens": 9000000,
+          "decode_tokens": 2000,
+          "prompt_seconds": 2250,
+          "decode_seconds": 22.727272727272727,
+          "sessions": 12,
+          "last_used_ms": 1790000000000,
+          "electricity": {
+            "gpu": {
+              "energy_j": 1000000.5,
+              "output_tokens": 900000,
+              "requests": 700,
+              "approximate_requests": 0
+            },
+            "reported_output_tokens": 900000,
+            "observed_requests": 700
+          }
+        },
+        "peak_vram_mib": 20480,
+        "other_profiles": 0,
+        "error": null
+      }
+    },
+    {
+      "key": "epsilon-old-daemon-8k",
+      "display_name": "Epsilon Old Daemon 8K",
+      "file": "fixture/epsilon-old-daemon-8k.bin",
+      "model_ref": null,
+      "alias": "",
+      "purpose": "fixture",
+      "context": 8192,
+      "quant": "Q4",
+      "kv": "f16",
+      "backend": "Fixture backend",
+      "backend_kind": "llama-cpp",
+      "backend_runtime": "fixture",
+      "backend_program": "/opt/fixture/bin/serve",
+      "prompt_cache_enabled": false,
+      "hint": "Private note of the fixture catalog.",
+      "traits": [
+        "long-context"
+      ],
+      "capabilities": [
+        "coding"
+      ],
+      "routing_status": "tested",
+      "preferred_roles": [],
+      "task_horizons": [
+        "medium"
+      ],
+      "architecture": "dense",
+      "active_parameters_b": 27,
+      "speed_tier": "unknown",
+      "availability": "available",
+      "available": true,
+      "artifact_available": true,
+      "backend_executable": true,
+      "local_path": "/srv/fixture-models/epsilon-old-daemon-8k.bin",
+      "artifact_bytes": 1000000000,
+      "offloads_weights": false,
+      "vram_estimate_mib": 20000,
+      "fit": {
+        "verdict": "gpu",
+        "split": {
+          "weights_gpu_mib": 18000,
+          "weights_ram_mib": 0,
+          "kv_mib": 1000,
+          "projector_mib": 0
+        }
+      },
+      "performance_history": null
+    },
+    {
+      "key": "zeta-archived-262k",
+      "display_name": "Zeta Archived 262K",
+      "file": "fixture/zeta-archived-262k.bin",
+      "model_ref": null,
+      "alias": "",
+      "purpose": "fixture",
+      "context": 262144,
+      "parallel_slots": 1,
+      "slot_context": 262144,
+      "effective_slots": 1,
+      "slot_policy": "shared_pool",
+      "quant": "Q4",
+      "kv": "f16",
+      "backend": "Fixture backend",
+      "backend_kind": "strata",
+      "engine_family": "strata",
+      "backend_runtime": "fixture",
+      "backend_program": "/opt/fixture/bin/serve",
+      "prompt_cache_enabled": false,
+      "hint": "Private note of the fixture catalog.",
+      "traits": [
+        "long-context"
+      ],
+      "capabilities": [
+        "coding",
+        "reasoning"
+      ],
+      "vision": false,
+      "routing_status": "tested",
+      "preferred_roles": [],
+      "task_horizons": [
+        "medium"
+      ],
+      "architecture": "dense",
+      "active_parameters_b": 27,
+      "speed_tier": "fast",
+      "availability": "archived",
+      "available": false,
+      "artifact_available": false,
+      "backend_executable": false,
+      "local_path": "/srv/fixture-models/zeta-archived-262k.bin",
+      "artifact_bytes": 1000000000,
+      "offloads_weights": false,
+      "vram_estimate_mib": 20000,
+      "fit": {
+        "verdict": "gpu",
+        "split": {
+          "weights_gpu_mib": 18000,
+          "weights_ram_mib": 0,
+          "kv_mib": 1000,
+          "projector_mib": 0
+        }
+      },
+      "runtime_mode_profile": null,
+      "performance_history": null
+    },
+    {
+      "key": "eta-backend-missing-262k",
+      "display_name": "Eta Backend Missing 262K",
+      "file": "fixture/eta-backend-missing-262k.bin",
+      "model_ref": null,
+      "alias": "",
+      "purpose": "fixture",
+      "context": 262144,
+      "parallel_slots": 1,
+      "slot_context": 262144,
+      "effective_slots": 1,
+      "slot_policy": "shared_pool",
+      "quant": "Q4",
+      "kv": "f16",
+      "backend": "Fixture backend",
+      "backend_kind": "strata",
+      "engine_family": "strata",
+      "backend_runtime": "fixture",
+      "backend_program": "/opt/fixture/bin/serve",
+      "prompt_cache_enabled": false,
+      "hint": "Private note of the fixture catalog.",
+      "traits": [
+        "long-context"
+      ],
+      "capabilities": [
+        "coding",
+        "reasoning"
+      ],
+      "vision": false,
+      "routing_status": "tested",
+      "preferred_roles": [],
+      "task_horizons": [
+        "medium"
+      ],
+      "architecture": "dense",
+      "active_parameters_b": 27,
+      "speed_tier": "fast",
+      "availability": "backend-missing",
+      "available": false,
+      "artifact_available": true,
+      "backend_executable": false,
+      "local_path": "/srv/fixture-models/eta-backend-missing-262k.bin",
+      "artifact_bytes": 1000000000,
+      "offloads_weights": false,
+      "vram_estimate_mib": 20000,
+      "fit": {
+        "verdict": "gpu",
+        "split": {
+          "weights_gpu_mib": 18000,
+          "weights_ram_mib": 0,
+          "kv_mib": 1000,
+          "projector_mib": 0
+        }
+      },
+      "runtime_mode_profile": null,
+      "performance_history": null
+    },
+    {
+      "key": "theta-remote-262k",
+      "display_name": "Theta Remote 262K",
+      "file": "fixture/theta-remote-262k.bin",
+      "model_ref": "fixture/theta",
+      "alias": "",
+      "purpose": "fixture",
+      "context": 262144,
+      "parallel_slots": 1,
+      "slot_context": 262144,
+      "effective_slots": 1,
+      "slot_policy": "shared_pool",
+      "quant": "Q4",
+      "kv": "f16",
+      "backend": "Fixture backend",
+      "backend_kind": "strata",
+      "engine_family": "strata",
+      "backend_runtime": "fixture",
+      "backend_program": "/opt/fixture/bin/serve",
+      "prompt_cache_enabled": false,
+      "hint": "Private note of the fixture catalog.",
+      "traits": [
+        "long-context"
+      ],
+      "capabilities": [
+        "coding",
+        "reasoning"
+      ],
+      "vision": false,
+      "routing_status": "tested",
+      "preferred_roles": [],
+      "task_horizons": [
+        "medium"
+      ],
+      "architecture": "dense",
+      "active_parameters_b": 27,
+      "speed_tier": "fast",
+      "availability": "remote",
+      "available": true,
+      "artifact_available": true,
+      "backend_executable": true,
+      "local_path": "/srv/fixture-models/theta-remote-262k.bin",
+      "artifact_bytes": 1000000000,
+      "offloads_weights": false,
+      "vram_estimate_mib": 20000,
+      "fit": {
+        "verdict": "gpu",
+        "split": {
+          "weights_gpu_mib": 18000,
+          "weights_ram_mib": 0,
+          "kv_mib": 1000,
+          "projector_mib": 0
+        }
+      },
+      "runtime_mode_profile": null,
+      "performance_history": null
+    },
+    {
+      "key": "iota-modes-262k",
+      "display_name": "Iota Modes 262K",
+      "file": "fixture/iota-modes-262k.bin",
+      "model_ref": null,
+      "alias": "",
+      "purpose": "fixture",
+      "context": 262144,
+      "parallel_slots": 1,
+      "slot_context": 262144,
+      "effective_slots": 1,
+      "slot_policy": "shared_pool",
+      "quant": "Q4",
+      "kv": "f16",
+      "backend": "Fixture backend",
+      "backend_kind": "strata",
+      "engine_family": "strata",
+      "backend_runtime": "fixture",
+      "backend_program": "/opt/fixture/bin/serve",
+      "prompt_cache_enabled": false,
+      "hint": "Private note of the fixture catalog.",
+      "traits": [
+        "long-context"
+      ],
+      "capabilities": [
+        "coding",
+        "reasoning"
+      ],
+      "vision": false,
+      "routing_status": "tested",
+      "preferred_roles": [],
+      "task_horizons": [
+        "medium"
+      ],
+      "architecture": "dense",
+      "active_parameters_b": 27,
+      "speed_tier": "unknown",
+      "availability": "available",
+      "available": true,
+      "artifact_available": true,
+      "backend_executable": true,
+      "local_path": "/srv/fixture-models/iota-modes-262k.bin",
+      "artifact_bytes": 1000000000,
+      "offloads_weights": false,
+      "vram_estimate_mib": 20000,
+      "fit": {
+        "verdict": "gpu",
+        "split": {
+          "weights_gpu_mib": 18000,
+          "weights_ram_mib": 0,
+          "kv_mib": 1000,
+          "projector_mib": 0
+        }
+      },
+      "runtime_mode_profile": "qwen38",
+      "performance_history": null
+    }
+  ],
+  "roles": {
+    "archivist": {
+      "model": "zeta-archived-262k",
+      "mode": null
+    },
+    "coder": {
+      "model": "beta-ninfer-awq-128k",
+      "mode": null
+    },
+    "ghost": {
+      "model": "no-such-model-262k",
+      "mode": null
+    },
+    "planner": {
+      "model": "alpha-strata-iq3-s-262k",
+      "mode": null
+    },
+    "reviewer": {
+      "model": "iota-modes-262k",
+      "mode": "thinking"
+    }
+  }
+}

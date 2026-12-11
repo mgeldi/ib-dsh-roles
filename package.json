@@ -1,0 +1,93 @@
+{
+  "name": "ib-dsh-roles",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./policy": "./policy.js",
+    "./compaction": "./compaction.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./delegation": "./delegation.js",
+    "./routing": "./runtime/index.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-model-selection",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-primitives"
+      ],
+      "platform": "web",
+      "external": [
+        "react",
+        "react-dom"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*",
+    "@deepseek-ai/schemastery": "*",
+    "@deepseek-ai/dsh-api-session-controller": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-typert-protocol": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-typert-registry": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-storage-domain": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-launch-environment": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-llm": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-credentials": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-compaction-basic": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-compaction": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-subagent": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-tool-subagent": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-scope": "0.2.3-alpha.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "zod": "^4.0.0",
+    "@deepseek-ai/dsh-client-ui-model-selection": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-api-remotes": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-client-ui-session": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-client-ui-conversation": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-llm-pi-ai": "0.2.3-alpha.3",
+    "@earendil-works/pi-ai": "1.3.0",
+    "@deepseek-ai/dsh-agent": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-session-projection": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-timeout": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.2.3-alpha.3"
+  },
+  "scripts": {
+    "build:client": "node build-client.mjs",
+    "test": "node --import ./test/bootstrap.mjs --test --test-isolation=none \"test/{unit,host,contract,public}/*.test.*\""
+  },
+  "description": "Inference Brain role selector for DeepSeek Harness Web",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mgeldi/ib-dsh-roles.git"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "inference-brain"
+  ],
+  "engines": {
+    "dsh": "0.2.3-alpha.3",
+    "node": "^24.22.3 || >=26.13.1"
+  },
+  "files": [
+    "*.js",
+    "cordis.patch.yml",
+    "dsh/",
+    "runtime/",
+    "sources/",
+    "THIRD-PARTY-NOTICES.md",
+    "LICENSE-DSH"
+  ]
+}

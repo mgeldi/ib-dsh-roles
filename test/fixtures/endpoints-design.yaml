@@ -1,0 +1,23 @@
+# The example of the design (3.3): every key, both protocols.
+version: 1
+endpoints:
+  - id: anthropic                    # required; [a-z0-9][a-z0-9._-]{0,63}; unique
+    label: Anthropic API             # required; shown as the endpoint's name
+    protocol: anthropic-messages     # required; anthropic-messages | openai-completions
+    baseURL: https://api.anthropic.com   # required for openai-completions; optional for anthropic-messages
+    apiKeyRef: ANTHROPIC_API_KEY     # optional; the NAME of a dsh credential or environment variable, never a key
+    models:
+      - id: opus-5-5                 # required; same pattern; unique over the whole file; the selection id is cloud:<id>
+        model: claude-opus-5-5       # required; the id sent on the wire
+        label: Claude Opus 5.5       # required
+        reasoningEffort: xhigh       # optional; must be a level the model supports
+        context: 1000000             # required for openai-completions; anthropic-messages reads the installed model catalog
+        maxOutput: 128000            # optional; default min(32768, context / 4), or the catalog's value
+        vision: true                 # optional; default false for openai-completions, the catalog's value otherwise
+        slots: [orchestrator]        # optional; default [orchestrator]; may add implementer
+  - id: lab-server                   # a local backend Inference Brain does not run yet
+    label: Lab server
+    protocol: openai-completions
+    baseURL: http://127.0.0.1:9000/v1
+    models:
+      - { id: lab-coder, model: coder-v2, label: Lab Coder, context: 131072, slots: [orchestrator, implementer] }
