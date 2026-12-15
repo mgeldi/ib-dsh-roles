@@ -1,4 +1,5 @@
 import http from "node:http";
+import { curlControl } from "../sources/windows-control.js";
 
 /**
  * Client for the Inference Brain daemon's control socket.
@@ -31,6 +32,12 @@ export class HermesControlError extends Error {
 const MAX_RESPONSE_BYTES = 1024 * 1024;
 
 function requestJson(socketPath, method, path, body, timeoutMs, signal) {
+  if (process.platform === "win32") {
+    return curlControl({ socketPath, path, body, timeoutMs, maxBytes: MAX_RESPONSE_BYTES, signal }).catch(error => {
+      const code = signal?.aborted ? "ABORTED" : error.code === 7 ? CONTROL_UNAVAILABLE : undefined;
+      throw new HermesControlError(`hermes control ${method} ${path} failed`, code);
+    });
+  }
   return new Promise((resolve, reject) => {
     const payload = body === undefined ? undefined : JSON.stringify(body);
     const request = http.request(

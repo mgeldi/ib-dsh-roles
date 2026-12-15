@@ -7,21 +7,40 @@ available thinking levels from Inference Brain.
 
 ## Install
 
-The first release targets **Linux**, **Inference Brain 0.5.0**, and **DSH Web 0.2.3-alpha.3**
-with the stock Standard preset. Run DSH and Inference Brain as the same user on the same host
-so the plugin can reach the Inference Brain control socket.
+Use **DSH Web** with the stock Standard preset and run Inference Brain and DSH as
+the same user on the same host. The plugin supports DSH
+`>=0.2.3-alpha.3 <0.2.4-0 || >=0.3.0-alpha.1 <0.4.0-0`. Earlier builds use a
+different Standard preset. Startup checks the services needed by the selector.
+
+Install the same release on Linux, Windows 11 or macOS.
 
 ```sh
-dsh plugin --profile web add 'github:mgeldi/ib-dsh-roles#v0.1.0' --ignore-scripts
+dsh plugin --profile web add "github:mgeldi/ib-dsh-roles#v0.2.0" --ignore-scripts
 ```
 
+The [original v0.1.0 release](https://github.com/mgeldi/ib-dsh-roles/tree/v0.1.0)
+remains available for DSH 0.2.3-alpha.3.
+
 With the Inference Brain daemon and its local gateway running, start DSH Web with the
-gateway token available to the DSH host. For a terminal launch:
+gateway token available to the DSH host. On Linux or macOS, use the following commands.
 
 ```sh
 HERMESBRAIN_API_KEY="$(ib gateway token)" && export HERMESBRAIN_API_KEY
 dsh web
 ```
+
+On Windows 11, use PowerShell with a current system `curl.exe` that lists
+`UnixSockets` in `curl.exe -V`. The plugin uses `whoami.exe` to derive IB's
+per-user socket path and `curl.exe` to connect locally without a proxy.
+
+```powershell
+$env:HERMESBRAIN_API_KEY = ib gateway token
+dsh web
+```
+
+Linux is tested with DSH Web. Windows and macOS support is experimental.
+The macOS host needs a running IB daemon with its Unix socket. A browser on
+another OS needs no host tools.
 
 For a DSH service, provide the token as the `HERMESBRAIN_API_KEY` credential or service
 environment variable and restart the DSH service. See the [Inference Brain gateway guide](https://github.com/mgeldi/inference-brain/blob/main/docs/integrations/openai-clients.md)
@@ -92,6 +111,6 @@ DSH_HOST_ROOT=/path/to/installed/@deepseek-ai/dsh npm test
 The tests use the stock DSH runtime, synthetic model data, and temporary sockets. The built
 browser entry is checked in so GitHub installs do not need an install-time build. To test a
 release tarball in a fresh Web profile, run `node test/public/wiring-smoke.mjs <tarball>` with
-the pinned `dsh` on your PATH, or set `DSH_BIN` to its location.
+the matching `dsh` on your PATH, or set `DSH_BIN` to its location.
 
 [Apache-2.0](LICENSE). See [third-party notices](THIRD-PARTY-NOTICES.md) for the adapted stock preset.

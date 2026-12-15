@@ -2,7 +2,9 @@
 // pure normalizer that turns them into entries. Node built-ins and selection-id.js only, so the unit
 // tests load it without the dsh bootstrap.
 import http from 'node:http';
-import { isAbsolute, join } from 'node:path';
+import { curlControl, windowsSocket } from './windows-control.js';
+import { isAbsolute, posix } from 'node:path';
+import { lstatSync } from 'node:fs';
 import { formatSelectionId } from '../selection-id.js';
 import { advertisedEfforts, effortKey, nativeEffortProbe } from './ib-efforts.js';
 
@@ -24,12 +26,25 @@ function immutable(value) {
   return value;
 }
 
-/** The control socket: the plugin setting, else $INFERENCE_BRAIN_SOCKET, else the runtime directory (design 1.5). */
-export function controlSocketPath({ configured, env = process.env, uid = process.getuid?.() } = {}) {
+// Match IB's per-user Unix runtime directory checks before using an implicit path.
+function usableDirectory(dir, uid) {
+  try {
+    const stat = lstatSync(dir);
+    return stat.isDirectory() && stat.uid === uid && (stat.mode & 0o022) === 0;
+  } catch { return false; }
+}
+
+export function controlSocketPath({ configured, env = process.env, uid = process.geteuid?.(),
+  platform = process.platform, usable = usableDirectory } = {}) {
   if (configured) return configured;
   if (env.INFERENCE_BRAIN_SOCKET) return env.INFERENCE_BRAIN_SOCKET;
-  if (env.XDG_RUNTIME_DIR) return join(env.XDG_RUNTIME_DIR, 'inference-brain', 'control.sock');
-  return `/run/user/${uid}/inference-brain/control.sock`;
+  if (platform === 'win32') return windowsSocket(env);
+  for (const dir of [env.XDG_RUNTIME_DIR, `/run/user/${uid}`]) {
+    if (!dir || !posix.isAbsolute(dir)) continue;
+    const file = posix.join(dir, 'inference-brain', 'control.sock');
+    if (Buffer.byteLength(file) < (platform === 'darwin' ? 104 : 108) && usable(dir, uid)) return file;
+  }
+  return `/tmp/inference-brain-${uid}/control.sock`;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -149,6 +164,15 @@ export function normalizeIb({ models: document, status, gateway, learned = {} } 
 // Reading
 
 function readJson({ socketPath, port, timeoutMs, maxBytes }, path, signal) {
+  if (port === undefined && process.platform === 'win32') {
+    return curlControl({ socketPath, path, timeoutMs, maxBytes, signal }).catch(error => {
+      const code = signal.aborted ? 'aborted' : error.status ? 'http-error'
+        : error.killed || error.code === 28 ? 'timeout'
+        : error.code === 63 || error.code === 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER' ? 'response-too-large'
+        : error instanceof SyntaxError ? 'invalid-json' : 'connection-error';
+      throw new IbError(code, `Inference Brain ${path} request failed.`, error, error.status);
+    });
+  }
   const endpoint = port === undefined ? { socketPath } : { hostname: '127.0.0.1', port };
   return new Promise((resolve, reject) => {
     let request, timer, settled = false;

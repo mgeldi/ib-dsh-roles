@@ -3,18 +3,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Context } from '@deepseek-ai/cordis';
-import { Session } from '@deepseek-ai/dsh-session';
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection';
+import { makeSession, sessionPlugins } from '../session-runtime.mjs';
 import { nativeChoiceProjection, ownRequestHeaderProjection } from '../../projections.js';
 
 const hermes = { provider: 'hermesbrain', model: 'hermes-brain' };
 const cloud = { provider: 'cloud', model: 'cloud-model', reasoningEffort: 'xhigh' };
 const event = (seq, type, data) => ({ seq, time: seq, type, data });
-const sessionOf = () => Session.create('contract-session', [event(0, 'model/selection', hermes), event(1, 'request/header', { header: { config: cloud }, reason: 'initial' })]);
+const sessionOf = ctx => makeSession(ctx, 'contract-session', [event(0, 'model/selection', hermes), event(1, 'request/header', { header: { config: cloud }, reason: 'initial' })]);
 
 async function registry() {
   const ctx = new Context();
-  await ctx.plugin(SessionProjectionRegistry);
+  for (const plugin of sessionPlugins) await ctx.plugin(plugin);
   return ctx;
 }
 
@@ -35,7 +34,7 @@ test('the handle folds the events of a session with the plugin\'s own definition
   try {
     const choice = await ctx.sessionProjections.register(nativeChoiceProjection);
     const header = await ctx.sessionProjections.register(ownRequestHeaderProjection);
-    const session = sessionOf();
+    const session = await sessionOf(ctx);
     assert.deepEqual(choice.stateOf(session), { pending: hermes, lastUsed: cloud });
     assert.deepEqual(header.stateOf(session).ownHeaderConfig, cloud);
     assert.deepEqual(choice.readerFor(session)(), choice.stateOf(session));
@@ -50,7 +49,7 @@ test('a key registered twice is shared and reference counted', async () => {
   try {
     const first = await ctx.sessionProjections.register(nativeChoiceProjection);
     const second = await ctx.sessionProjections.register(nativeChoiceProjection);
-    const session = sessionOf();
+    const session = await sessionOf(ctx);
     assert.deepEqual(first.stateOf(session), second.stateOf(session));
     await first.dispose();
     assert.deepEqual(second.stateOf(session), { pending: hermes, lastUsed: cloud }, 'the second owner still reads');
@@ -58,8 +57,10 @@ test('a key registered twice is shared and reference counted', async () => {
   } finally { await ctx.fiber.dispose(); }
 });
 
-test('a session has the fields host.js reads: header, seq, firstLiveSeq and inheritedEventCount', () => {
-  const session = sessionOf();
+test('a session has the fields host.js reads: header, seq, firstLiveSeq and inheritedEventCount', async t => {
+  const ctx = await registry();
+  t.after(() => ctx.fiber.dispose());
+  const session = await sessionOf(ctx);
   assert.equal(typeof session.header, 'object');
   assert.equal(session.header.version, 4);
   assert.ok(Number.isSafeInteger(session.seq) && session.seq >= 2);

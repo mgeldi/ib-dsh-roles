@@ -1,8 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Context } from '@deepseek-ai/cordis';
-import { Session } from '@deepseek-ai/dsh-session';
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection';
+import { makeSession, sessionPlugins } from '../session-runtime.mjs';
 import { nativeChoiceProjection, ownRequestHeaderProjection, NATIVE_CHOICE_KEY, OWN_REQUEST_HEADER_KEY } from '../../projections.js';
 
 const hermes = { provider: 'hermesbrain', model: 'hermes-brain' };
@@ -34,13 +33,13 @@ test('own-header fold uses durable inherited cut instead of lifecycle offset or 
 });
 
 test('native registry materializes shared pure projections without direct live-log reads and reference-counts owners', async () => {
-  const ctx = new Context(); await ctx.plugin(SessionProjectionRegistry);
+  const ctx = new Context(); for (const plugin of sessionPlugins) await ctx.plugin(plugin);
   const first = ctx.sessionProjections.register(nativeChoiceProjection);
   const second = ctx.sessionProjections.register(nativeChoiceProjection);
   const own = ctx.sessionProjections.register(ownRequestHeaderProjection);
   try {
     const events = [event(0, 'model/selection', hermes), event(1, 'request/header', { header: { config: cloud }, reason: 'initial' })];
-    const session = Session.create('projection-native-fixture', events);
+    const session = await makeSession(ctx, 'projection-native-fixture', events);
     assert.deepEqual(ctx.sessionProjections.stateOf(session, NATIVE_CHOICE_KEY), { pending: hermes, lastUsed: cloud });
     assert.deepEqual(ctx.sessionProjections.stateOf(session, OWN_REQUEST_HEADER_KEY).ownHeaderConfig, cloud);
     first(); assert.ok(ctx.sessionProjections.stateOf(session, NATIVE_CHOICE_KEY));

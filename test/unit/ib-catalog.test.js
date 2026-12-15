@@ -161,12 +161,13 @@ test('an invalid document is refused as a whole', () => {
 });
 
 test('the control socket path: setting, then $INFERENCE_BRAIN_SOCKET, then the runtime directory, then /run/user/<uid>', () => {
+  const host = { platform: 'linux', uid: 7, usable: () => true };
   const env = { INFERENCE_BRAIN_SOCKET: '/x/env.sock', XDG_RUNTIME_DIR: '/run/xdg' };
-  assert.equal(controlSocketPath({ configured: '/x/set.sock', env, uid: 7 }), '/x/set.sock');
-  assert.equal(controlSocketPath({ env, uid: 7 }), '/x/env.sock');
-  assert.equal(controlSocketPath({ env: { XDG_RUNTIME_DIR: '/run/xdg' }, uid: 7 }), '/run/xdg/inference-brain/control.sock');
-  assert.equal(controlSocketPath({ env: {}, uid: 7 }), '/run/user/7/inference-brain/control.sock');
-  assert.equal(controlSocketPath({ configured: '', env: {}, uid: 7 }), '/run/user/7/inference-brain/control.sock', 'an empty setting is no setting');
+  assert.equal(controlSocketPath({ configured: '/x/set.sock', env, ...host }), '/x/set.sock');
+  assert.equal(controlSocketPath({ env, ...host }), '/x/env.sock');
+  assert.equal(controlSocketPath({ env: { XDG_RUNTIME_DIR: '/run/xdg' }, ...host }), '/run/xdg/inference-brain/control.sock');
+  assert.equal(controlSocketPath({ env: {}, ...host }), '/run/user/7/inference-brain/control.sock');
+  assert.equal(controlSocketPath({ configured: '', env: {}, ...host }), '/run/user/7/inference-brain/control.sock', 'an empty setting is no setting');
 });
 
 // --- reading, against a fake control socket ---------------------------------------------------

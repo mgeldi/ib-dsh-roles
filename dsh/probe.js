@@ -12,7 +12,7 @@ import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 /** dsh versions this plugin was checked against; another version with every shape intact is a warning, not a failure. */
-export const TESTED_VERSIONS = Object.freeze(['0.2.3-alpha.3']);
+export const TESTED_VERSIONS = Object.freeze(['0.2.3-alpha.3', '0.2.3-alpha.4', '0.3.0-alpha.1', '0.3.0-rc.1', '0.3.0-rc.2']);
 
 const isFunction = value => typeof value === 'function';
 
@@ -101,7 +101,10 @@ function loaders(require) {
   const module = specifier => memo.get(specifier) ?? memo.set(specifier, loadFromRuntime(specifier, require)).get(specifier);
   return { module, agentModel: async () => (await module('@deepseek-ai/dsh-agent')).AgentModel,
     projectionRegistry: async () => { const { Context } = await module('@deepseek-ai/cordis'), ctx = new Context();
-      await ctx.plugin((await module('@deepseek-ai/dsh-session-projection')).default); return ctx.sessionProjections; } };
+      const Registry = (await module('@deepseek-ai/dsh-session-projection')).default;
+      if (Registry.inject?.includes('sessionData'))
+        await ctx.plugin((await module('@deepseek-ai/dsh-session-data-persisted')).default);
+      await ctx.plugin(Registry); return ctx.sessionProjections; } };
 }
 
 async function run(shapes, { ctx, require, versionOf, overrides }) {

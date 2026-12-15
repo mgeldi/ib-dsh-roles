@@ -6,11 +6,10 @@ import { AgentRegistry } from "@deepseek-ai/dsh-agent";
 import { AgentLoop } from "@deepseek-ai/dsh-agent-loop";
 import AgentDefaultModel from "@deepseek-ai/dsh-agent-default-model";
 import { LlmRuntime, LlmAdapter, createUserMessage } from "@deepseek-ai/dsh-llm";
-import { SessionStore } from "@deepseek-ai/dsh-session";
+import { SessionStore, sessionPlugins } from "../session-runtime.mjs";
 import * as JsonlPersistence from "@deepseek-ai/dsh-session-persistence-jsonl";
 import SessionQuery from "@deepseek-ai/dsh-session-query";
 import { agentPresetProjectionDefinition } from "@deepseek-ai/dsh-agent-preset-registry";
-import { SessionProjectionRegistry } from "@deepseek-ai/dsh-session-projection";
 import { SystemPrompt } from "@deepseek-ai/dsh-system-prompt";
 import { ToolRuntime } from "@deepseek-ai/dsh-tools";
 import * as NativeExecution from "@deepseek-ai/dsh-tool-registry-native";
@@ -82,15 +81,20 @@ export async function fixture({ worker = "ninfer", pin = true, serialPlugin, ser
   const root = await mkdtemp(join(tmpdir(), "dsh-delegation-fixture-"));
   const ctx = new Context(), events = [], handles = [];
   const adapter = new ScriptedModel({ reasoning, parentProgram, workerProgram, workerDelay, events });
-  for (const Plugin of [SessionProjectionRegistry, LlmRuntime, SessionStore]) await ctx.plugin(Plugin);
+  for (const Plugin of [...sessionPlugins, LlmRuntime, SessionStore]) await ctx.plugin(Plugin);
   await ctx.plugin(JsonlPersistence, { root: join(root, "sessions"), compression: "none" });
   await ctx.plugin(SessionQuery);
   await ctx.plugin(SystemPrompt, { includeHarnessIdentity: false, includeRuntimeContext: false });
   await ctx.plugin(ToolRuntime); await ctx.plugin(NativeExecution);
-  await ctx.plugin(AgentRegistry); await ctx.plugin(AgentLoop, { agents: [] });
+  await ctx.plugin(AgentRegistry); await ctx.plugin(AgentLoop);
   await ctx.plugin(AgentDefaultModel, { provider: "baseline", model: MODEL });
   await ctx.plugin(LocalFileSystem, { cwd: root });
   await ctx.plugin(WorkingDirectory, { defaultDirectory: root });
+  // Newer DSH versions supply the prompt entry in a separate plugin.
+  const directoryContext = await import('@deepseek-ai/dsh-working-directory-context').catch(error => {
+    if (error.code !== 'ERR_MODULE_NOT_FOUND' || !error.message.includes("package '@deepseek-ai/dsh-working-directory-context'")) throw error;
+  });
+  if (directoryContext) await ctx.plugin(directoryContext);
   await ctx.plugin(Subagents); await ctx.plugin(Spawn); await ctx.plugin(SubagentControl);
   ctx.llm.registerAdapter(["baseline", HEAD, "ninfer", "coder"], adapter);
   ctx.on("agent/created", ({ agent }) => {
